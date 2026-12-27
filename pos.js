@@ -1,352 +1,79 @@
-// قاعدة بيانات تجريبية للمنتجات بالباركود
-// قاعدة بيانات المنتجات
-// قاعدة البيانات الافتراضية للمنتجات
-const defaultProductsDB = {
-
-  // المنتجات العادية
-  "622100000001": {
-    name: "حليب كامل الدسم 1 لتر",
-    price: 42.00,
-    type: "piece"
-  },
-
-  "622100000002": {
-    name: "أرز أبيض 1 كجم",
-    price: 35.00,
-    type: "piece"
-  },
-
-  "622100000003": {
-    name: "زيت طهي 800 مل",
-    price: 65.00,
-    type: "piece"
-  },
-
-  "622100000004": {
-    name: "سكر أبيض 1 كجم",
-    price: 32.00,
-    type: "piece"
-  },
-
-  "111": {
-    name: "منتج تجريبي 1",
-    price: 10.00,
-    type: "piece"
-  },
-
-  "222": {
-    name: "منتج تجريبي 2",
-    price: 25.50,
-    type: "piece"
-  },
-
-  // المنتجات الموزونة
-  "00001": {
-    name: "جبنة رومي",
-    price: 300.00,
-    type: "weight",
-    unit: "kg"
-  },
-
-  "00002": {
-    name: "لحمة",
-    price: 450.00,
-    type: "weight",
-    unit: "kg"
-  }
-
-};
-
-
-// استرجاع المنتجات المحفوظة
-let productsDB;
-
-const savedProducts = localStorage.getItem("productsDB");
-
-if (savedProducts) {
-  productsDB = JSON.parse(savedProducts);
-} else {
-  productsDB = { ...defaultProductsDB };
-
-  localStorage.setItem(
-    "productsDB",
-    JSON.stringify(productsDB)
-  );
+const API_PRODUCTS='api/products.php';
+const API_SALES='api/sales.php';
+let productsDB=[];
+let cart=JSON.parse(localStorage.getItem('currentCart')||'[]');
+let invoiceNumber=Number(localStorage.getItem('invoiceNumber'))||1001;
+const barcodeInput=document.getElementById('barcodeInput');
+const statusMsg=document.getElementById('statusMsg');
+const money=n=>Number(n||0).toFixed(2);
+async function api(url, options={}) {
+ const response=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(data.message||'تعذر الاتصال بالسيرفر المحلي.');
+ return data;
 }
-
-
-// دالة حفظ المنتجات
-function saveProducts() {
-  localStorage.setItem(
-    "productsDB",
-    JSON.stringify(productsDB)
-  );
+async function loadProducts() {
+ try { const data=await api(API_PRODUCTS); productsDB=data.products||[]; statusMsg.textContent='تم تحميل المنتجات من قاعدة البيانات.'; statusMsg.className='status-msg status-ok'; }
+ catch(e) { statusMsg.textContent=e.message; statusMsg.className='status-msg status-err'; }
 }
-let cart = JSON.parse(
-  localStorage.getItem("currentCart")
-) || [];
-
-function saveCart() {
-  localStorage.setItem(
-    "currentCart",
-    JSON.stringify(cart)
-  );
+function saveCart(){localStorage.setItem('currentCart',JSON.stringify(cart));}
+function findProduct(term){term=term.trim().toLowerCase();return productsDB.find(p=>String(p.barcode).toLowerCase()===term)||productsDB.find(p=>p.name.toLowerCase().includes(term));}
+function scanProduct(code){
+ const p=findProduct(code);
+ if(!p){statusMsg.textContent='المنتج غير موجود في قاعدة البيانات.';statusMsg.className='status-msg status-err';return;}
+ const existing=cart.find(i=>String(i.code)===String(p.barcode));
+ if(existing) existing.qty+=1;
+ else cart.push({code:p.barcode,name:p.name,price:Number(p.selling_price),qty:1});
+ statusMsg.textContent='تمت إضافة: '+p.name;statusMsg.className='status-msg status-ok';saveCart();renderCart();
 }
-
-// استرجاع رقم الفاتورة المحفوظ
-let invoiceNumber = Number(
-  localStorage.getItem("invoiceNumber")
-) || 1001;
-const barcodeInput = document.getElementById("barcodeInput");
-const statusMsg = document.getElementById("statusMsg");
-
-// إبقاء التركيز دائمًا على خانة السكانر
-document.addEventListener("click", (e) => {
-  if (e.target.id !== "paidInput" && e.target.tagName !== "BUTTON") {
-    barcodeInput.focus();
-  }
-});
-
-// استقبال القراءة من السكانر عند ضغط Enter التلقائي
-barcodeInput.addEventListener("keydown", function (e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    const code = barcodeInput.value.trim();
-    if (code) {
-      scanProduct(code);
-      barcodeInput.value = "";
-    }
-  }
-});
-
-// اختصار لوحة المفاتيح F9 للطباعة السريعة
-document.addEventListener("keydown", function (e) {
-  if (e.key === "F9") {
-    e.preventDefault();
-    printAndSave();
-  }
-});
-
-function scanProduct(code) {
-  const product = productsDB[code];
-  if (!product) {
-    statusMsg.textContent = `الباركود (${code}) غير مسجل في النظام!`;
-    statusMsg.className = "status-msg status-err";
-    return;
-  }
-
-  const existing = cart.find(item => item.code === code);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ code, name: product.name, price: product.price, qty: 1 });
-  }
-
-  statusMsg.textContent = `تمت إضافة: ${product.name}`;
-  statusMsg.className = "status-msg status-ok";
-  saveCart();
-  renderCart();
+barcodeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const value=barcodeInput.value.trim();if(value){scanProduct(value);barcodeInput.value='';}}});
+document.getElementById('productSearch').addEventListener('input',e=>renderSearch(e.target.value));
+function renderSearch(term){
+ const results=document.getElementById('productResults');results.replaceChildren();
+ if(!term.trim()) return;
+ const matches=productsDB.filter(p=>p.name.toLowerCase().includes(term.toLowerCase())||String(p.barcode).includes(term)).slice(0,12);
+ matches.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='search-result';b.textContent=p.name+' — '+p.barcode+' — '+money(p.selling_price)+' ج.م';b.onclick=()=>{scanProduct(p.barcode);document.getElementById('productSearch').value='';results.replaceChildren();barcodeInput.focus();};results.appendChild(b);});
 }
-
-function changeQty(code, delta) {
-  const item = cart.find(i => i.code === code);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    cart = cart.filter(i => i.code !== code);
-  }
-  saveCart();
-  renderCart();
-  barcodeInput.focus();
+function changeQty(code,delta){const item=cart.find(i=>String(i.code)===String(code));if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(i=>String(i.code)!==String(code));saveCart();renderCart();}
+function removeItem(code){cart=cart.filter(i=>String(i.code)!==String(code));saveCart();renderCart();}
+function renderCart(){
+ const tbody=document.getElementById('cartBody');tbody.replaceChildren();let total=0,count=0;
+ cart.forEach(item=>{
+  const line=Number(item.price)*Number(item.qty);total+=line;count+=Number(item.qty);
+  const tr=document.createElement('tr');
+  [item.code,item.name,money(item.price)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+  const qty=document.createElement('td');const plus=document.createElement('button');plus.textContent='+';plus.onclick=()=>changeQty(item.code,1);const val=document.createElement('span');val.textContent=item.qty;const minus=document.createElement('button');minus.textContent='-';minus.onclick=()=>changeQty(item.code,-1);qty.append(plus,val,minus);tr.appendChild(qty);
+  const lineTd=document.createElement('td');lineTd.textContent=money(line);tr.appendChild(lineTd);
+  const delTd=document.createElement('td');const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>removeItem(item.code);delTd.appendChild(del);tr.appendChild(delTd);tbody.appendChild(tr);
+ });
+ document.getElementById('totalQty').textContent=count;document.getElementById('subTotal').textContent=money(total);document.getElementById('grandTotal').textContent=money(total);calcChange();updatePrintButton();
 }
-
-function removeItem(code) {
-  cart = cart.filter(i => i.code !== code);
-  saveCart();
-  renderCart();
-  barcodeInput.focus();
+function calcChange(){
+ const paidInput=document.getElementById('paidInput');const total=Number(document.getElementById('grandTotal').textContent)||0;const paid=Number(paidInput.value)||0;
+ document.getElementById('changeAmount').textContent=money(Math.max(0,paid-total));updatePrintButton();
 }
-
-function renderCart() {
-  const tbody = document.getElementById("cartBody");
-  tbody.innerHTML = "";
-  let total = 0;
-  let count = 0;
-
-  cart.forEach(item => {
-    const rowTotal = item.price * item.qty;
-    total += rowTotal;
-    count += item.qty;
-
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${item.code}</td>
-      <td>${item.name}</td>
-      <td>${item.price.toFixed(2)}</td>
-      <td>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="changeQty('${item.code}', 1)">+</button>
-          <span>${item.qty}</span>
-          <button class="qty-btn" onclick="changeQty('${item.code}', -1)">-</button>
-        </div>
-      </td>
-      <td>${rowTotal.toFixed(2)}</td>
-      <td><button class="del-btn" onclick="removeItem('${item.code}')">حذف</button></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  document.getElementById("totalQty").textContent = count;
-  document.getElementById("subTotal").textContent = total.toFixed(2);
-  document.getElementById("grandTotal").textContent = total.toFixed(2);
-  calcChange();
-  updatePrintButton();
-}
-
-function calcChange() {
-
-  const paidInput = document.getElementById("paidInput");
-
-  // لو مفيش منتجات في الفاتورة
-  if (cart.length === 0) {
-
-    paidInput.value = "0";
-
-    document.getElementById("changeAmount").textContent = "0.00";
-
-    return;
-  }
-
-  const total = parseFloat(
-    document.getElementById("grandTotal").textContent
-  ) || 0;
-
-  const paid = parseFloat(paidInput.value) || 0;
-
-  const change = paid > total ? paid - total : 0;
-
-  document.getElementById("changeAmount").textContent =
-    change.toFixed(2);
-}
-
-function printAndSave() {
-
-  const total = parseFloat(
-    document.getElementById("grandTotal").textContent
-  ) || 0;
-
-  const paidValue = document.getElementById("paidInput").value.trim();
-  const paid = Number(paidValue);
-
-  // التحقق قبل الطباعة
-  if (cart.length === 0 || paidValue === "" || !Number.isFinite(paid) || paid < total) {
-    alert("يجب إدخال مبلغ مدفوع كافٍ قبل الطباعة!");
-    return;
-  }
-
-  const change = paid - total;
-
-  document.getElementById("recInvNum").textContent = invoiceNumber;
-
-  document.getElementById("recDate").textContent =
-    new Date().toLocaleString("ar-EG");
-
-  document.getElementById("recTotal").textContent =
-    total.toFixed(2);
-
-  document.getElementById("recPaid").textContent =
-    paid.toFixed(2);
-
-  document.getElementById("recChange").textContent =
-    change.toFixed(2);
-
-  const recItems = document.getElementById("recItems");
-  recItems.innerHTML = "";
-
-  cart.forEach(item => {
-    recItems.innerHTML += `
-      <tr>
-        <td>${item.name}</td>
-        <td>${item.qty}</td>
-        <td>${item.price.toFixed(2)}</td>
-        <td>${(item.price * item.qty).toFixed(2)}</td>
-      </tr>
-    `;
-  });
-
-  // الطباعة
+function updatePrintButton(){const total=Number(document.getElementById('grandTotal').textContent)||0;const paid=Number(document.getElementById('paidInput').value);document.getElementById('btn-print').disabled=cart.length===0||!Number.isFinite(paid)||paid<total;}
+document.getElementById('paidInput').addEventListener('input',calcChange);
+async function printAndSave(){
+ const total=Number(document.getElementById('grandTotal').textContent)||0;const paid=Number(document.getElementById('paidInput').value);
+ if(!cart.length||!Number.isFinite(paid)||paid<total){alert('أدخل مبلغًا مدفوعًا كافيًا.');return;}
+ const btn=document.getElementById('btn-print');btn.disabled=true;
+ try{
+  const result=await api(API_SALES,{method:'POST',body:JSON.stringify({paid,items:cart.map(i=>({barcode:i.code,quantity:i.qty}))})});
+  document.getElementById('recInvNum').textContent=result.invoice_number;
+  document.getElementById('recDate').textContent=new Date().toLocaleString('ar-EG');
+  document.getElementById('recTotal').textContent=money(result.total);
+  document.getElementById('recPaid').textContent=money(result.paid);
+  document.getElementById('recChange').textContent=money(result.change);
+  const rec=document.getElementById('recItems');rec.replaceChildren();
+  cart.forEach(i=>{const tr=document.createElement('tr');[i.name,i.qty,money(i.price),money(i.price*i.qty)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});rec.appendChild(tr);});
+  statusMsg.textContent='تم حفظ الفاتورة في قاعدة البيانات. افتح نافذة الطباعة.';statusMsg.className='status-msg status-ok';
   window.print();
-
-  // الانتقال لرقم الفاتورة التالي وحفظه
+  cart=[];saveCart();invoiceNumber++;localStorage.setItem('invoiceNumber',invoiceNumber);document.getElementById('invNumber').textContent=invoiceNumber;document.getElementById('paidInput').value='0';renderCart();await loadProducts();
+ }catch(error){alert(error.message);statusMsg.textContent='لم يتم حفظ الفاتورة؛ لم يتم مسح السلة.';statusMsg.className='status-msg status-err';}
+ finally{updatePrintButton();}
 }
-
-function resetInvoice() {
-
-  if (cart.length > 0) {
-    const confirmReset = confirm(
-      "هل أنت متأكد من إنهاء الفاتورة وبدء فاتورة جديدة؟"
-    );
-
-    if (!confirmReset) {
-      return;
-    }
-  }
-
-  // الانتقال لرقم الفاتورة التالي
-  invoiceNumber++;
-
-  localStorage.setItem("invoiceNumber", invoiceNumber);
-
-  document.getElementById("invNumber").textContent =
-    invoiceNumber;
-
-  // مسح الفاتورة الحالية
-  cart = [];
-  saveCart();
-
-  document.getElementById("paidInput").value = "0";
-
-  statusMsg.textContent = "";
-
-  renderCart();
-
-  barcodeInput.focus();
-}
-/////////////////////////////// Ahmed edit
-function updatePrintButton() {
-  const total = parseFloat(
-    document.getElementById("grandTotal").textContent
-  ) || 0;
-
-  const paidInput = document.getElementById("paidInput");
-  const paidValue = paidInput.value.trim();
-  const paid = parseFloat(paidValue);
-
-  const printBtn = document.getElementById("btn-print");
-
-  // شروط تفعيل زر الطباعة
-  const canPrint =
-    cart.length > 0 &&
-    paidValue !== "" &&
-    Number.isFinite(paid) &&
-    paid >= total;
-
-  printBtn.disabled = !canPrint;
-}
-
-document.getElementById("paidInput").addEventListener("input", function () {
-  calcChange();
-  updatePrintButton();
-});
-
-document.getElementById("invNumber").textContent = invoiceNumber;
-
-renderCart();
-barcodeInput.focus();
-
-function saveCart() {
-  localStorage.setItem(
-    "currentCart",
-    JSON.stringify(cart)
-  );
-}
+function resetInvoice(){if(cart.length&&!confirm('هل تريد مسح الفاتورة الحالية دون حفظها؟'))return;cart=[];saveCart();document.getElementById('paidInput').value='0';renderCart();barcodeInput.focus();}
+document.addEventListener('keydown',e=>{if(e.key==='F9'){e.preventDefault();printAndSave();}});
+document.getElementById('invNumber').textContent=invoiceNumber;
+renderCart();loadProducts();barcodeInput.focus();
