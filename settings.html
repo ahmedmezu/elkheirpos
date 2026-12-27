@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إعدادات نظام الكاشير</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>⚙️ إعدادات POS</h2>
+
+      <button class="nav-btn active" data-section="store">
+        🏪 بيانات المحل
+      </button>
+      <button class="nav-btn" data-section="invoice">
+        🧾 إعدادات الفاتورة
+      </button>
+      <button class="nav-btn" data-section="printer">🖨️ إعدادات الطباعة</button>
+      <button class="nav-btn" data-section="products">📦 إدارة المنتجات</button>
+      <button class="nav-btn" data-section="backup">💾 النسخ الاحتياطي</button>
+
+      <a href="" class="back-btn">⬅ العودة للرئيسية</a>
+    </div>
+
+    <main class="content">
+      <header>
+        <h1>إعدادات النظام</h1>
+        <p>إدارة وتخصيص نظام الكاشير</p>
+      </header>
+
+      <!-- بيانات المحل -->
+      <section class="settings-section active" id="store">
+        <h2>🏪 بيانات المحل</h2>
+
+        <div class="card">
+          <label>اسم المحل</label>
+          <input id="shopName" type="text" placeholder="اسم المحل" />
+
+          <label>رقم الهاتف</label>
+          <input id="shopPhone" type="text" placeholder="رقم الهاتف" />
+
+          <label>عنوان المحل</label>
+          <input id="shopAddress" type="text" placeholder="العنوان" />
+
+          <label>الرقم الضريبي</label>
+          <input id="taxNumber" type="text" placeholder="الرقم الضريبي" />
+
+          <button class="save-btn" id="saveStore">حفظ بيانات المحل</button>
+        </div>
+      </section>
+
+      <!-- إعدادات الفاتورة -->
+      <section class="settings-section" id="invoice">
+        <h2>🧾 إعدادات الفاتورة</h2>
+
+        <div class="card">
+          <label>العملة</label>
+          <select id="currency">
+            <option value="جنيه">جنيه مصري</option>
+            <option value="ريال">ريال سعودي</option>
+            <option value="درهم">درهم إماراتي</option>
+            <option value="دولار">دولار أمريكي</option>
+          </select>
+
+          <label>رقم الفاتورة الحالي</label>
+          <input id="invoiceStart" type="number" min="1" />
+
+          <label>نسبة الضريبة %</label>
+          <input id="taxRate" type="number" min="0" max="100" step="0.01" />
+
+          <button class="save-btn" id="saveInvoice">
+            حفظ إعدادات الفاتورة
+          </button>
+        </div>
+      </section>
+
+      <!-- إعدادات الطباعة -->
+      <section class="settings-section" id="printer">
+        <h2>🖨️ إعدادات الطباعة</h2>
+
+        <div class="card">
+          <label>حجم ورق الفاتورة</label>
+          <select id="paperSize">
+            <option value="58">58 مم</option>
+            <option value="80">80 مم</option>
+            <option value="A4">A4</option>
+          </select>
+
+          <label>إظهار اسم المحل في الفاتورة</label>
+          <select id="showShop">
+            <option value="yes">نعم</option>
+            <option value="no">لا</option>
+          </select>
+
+          <label>إظهار رقم الهاتف</label>
+          <select id="showPhone">
+            <option value="yes">نعم</option>
+            <option value="no">لا</option>
+          </select>
+
+          <button class="save-btn" id="savePrinter">حفظ إعدادات الطباعة</button>
+        </div>
+      </section>
+
+      <!-- إدارة المنتجات -->
+      <section class="settings-section" id="products">
+        <h2>📦 إدارة المنتجات</h2>
+
+        <div class="card">
+          <h3>إضافة منتج جديد</h3>
+
+          <label>الباركود</label>
+          <input id="productCode" type="text" placeholder="أدخل الباركود" />
+
+          <label>اسم المنتج</label>
+          <input id="productName" type="text" placeholder="اسم المنتج" />
+
+          <label>السعر</label>
+          <input
+            id="productPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="السعر"
+          />
+
+          <label>نوع المنتج</label>
+          <select id="productType">
+            <option value="piece">بالقطعة</option>
+            <option value="weight">بالوزن</option>
+          </select>
+
+          <label>وحدة الوزن</label>
+          <select id="productUnit">
+            <option value="kg">كيلو جرام</option>
+            <option value="g">جرام</option>
+          </select>
+
+          <button class="save-btn" id="saveProduct">إضافة المنتج</button>
+          <button class="cancel-btn" id="cancelEdit" hidden>
+            إلغاء التعديل
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>المنتجات المسجلة</h3>
+
+          <input
+            id="searchProduct"
+            type="search"
+            placeholder="ابحث بالاسم أو الباركود"
+          />
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الباركود</th>
+                  <th>المنتج</th>
+                  <th>السعر</th>
+                  <th>النوع</th>
+                  <th>التحكم</th>
+                </tr>
+              </thead>
+              <tbody id="productsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- النسخ الاحتياطي -->
+      <section class="settings-section" id="backup">
+        <h2>💾 النسخ الاحتياطي</h2>
+
+        <div class="card">
+          <h3>تصدير البيانات</h3>
+          <p>حفظ نسخة احتياطية من المنتجات والفاتورة الحالية والإعدادات.</p>
+          <button class="save-btn" id="exportBackup">
+            تصدير نسخة احتياطية
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>استيراد البيانات</h3>
+          <p>استعادة بيانات النظام من ملف نسخة احتياطية.</p>
+          <input type="file" id="importFile" accept=".json,application/json" />
+          <button class="save-btn" id="importBackup">
+            استيراد النسخة الاحتياطية
+          </button>
+        </div>
+      </section>
+
+      <div id="message"></div>
+    </main>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

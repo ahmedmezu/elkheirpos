@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إدارة الموردين</title>
+    <link rel="stylesheet" href="suppliers.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h2>🏢 إدارة الموردين</h2>
+
+      <button class="nav-btn active" data-section="dashboard">
+        📊 الرئيسية
+      </button>
+      <button class="nav-btn" data-section="suppliers">👥 الموردون</button>
+      <button class="nav-btn" data-section="purchases">
+        🛒 فواتير المشتريات
+      </button>
+      <button class="nav-btn" data-section="payments">💰 سداد المستحقات</button>
+      <button class="nav-btn" data-section="accounts">📒 كشف الحساب</button>
+
+      <a href="/login/dashboard/dashboard.html" class="back-btn"
+        >⬅ العودة للرئيسية
+      </a>
+    </aside>
+
+    <main class="content">
+      <header>
+        <h1>إدارة الموردين</h1>
+        <p>إدارة الموردين والمشتريات والحسابات المالية</p>
+      </header>
+
+      <!-- الرئيسية -->
+      <section class="page-section active" id="dashboard">
+        <div class="stats">
+          <div class="stat-card">
+            <span>عدد الموردين</span>
+            <strong id="totalSuppliers">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>إجمالي المستحقات</span>
+            <strong id="totalDebt">0.00</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>إجمالي المشتريات</span>
+            <strong id="totalPurchases">0.00</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>إجمالي المدفوع</span>
+            <strong id="totalPaid">0.00</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>آخر العمليات</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>المورد</th>
+                  <th>العملية</th>
+                  <th>المبلغ</th>
+                </tr>
+              </thead>
+              <tbody id="recentTransactions"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- الموردون -->
+      <section class="page-section" id="suppliers">
+        <div class="section-header">
+          <h2>👥 قائمة الموردين</h2>
+          <button class="primary-btn" id="newSupplierBtn">+ إضافة مورد</button>
+        </div>
+
+        <div class="card" id="supplierFormCard" hidden>
+          <h3 id="supplierFormTitle">إضافة مورد جديد</h3>
+
+          <label>اسم المورد</label>
+          <input id="supplierName" type="text" placeholder="اسم المورد" />
+
+          <label>رقم الهاتف</label>
+          <input id="supplierPhone" type="tel" placeholder="رقم الهاتف" />
+
+          <label>العنوان</label>
+          <input id="supplierAddress" type="text" placeholder="عنوان المورد" />
+
+          <label>ملاحظات</label>
+          <textarea
+            id="supplierNotes"
+            rows="3"
+            placeholder="ملاحظات"
+          ></textarea>
+
+          <button class="primary-btn" id="saveSupplier">حفظ المورد</button>
+          <button class="cancel-btn" id="cancelSupplier">إلغاء</button>
+        </div>
+
+        <div class="card">
+          <input
+            id="searchSupplier"
+            type="search"
+            placeholder="ابحث عن مورد..."
+          />
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المورد</th>
+                  <th>الهاتف</th>
+                  <th>إجمالي المشتريات</th>
+                  <th>المدفوع</th>
+                  <th>المتبقي</th>
+                  <th>التحكم</th>
+                </tr>
+              </thead>
+              <tbody id="suppliersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- المشتريات -->
+      <section class="page-section" id="purchases">
+        <h2>🛒 تسجيل فاتورة شراء</h2>
+
+        <div class="card">
+          <label>المورد</label>
+          <select id="purchaseSupplier">
+            <option value="">اختر المورد</option>
+          </select>
+
+          <label>رقم فاتورة المورد</label>
+          <input
+            id="purchaseReference"
+            type="text"
+            placeholder="رقم الفاتورة"
+          />
+
+          <div class="product-entry">
+            <h3>إضافة منتجات الفاتورة</h3>
+
+            <label>المنتج</label>
+            <select id="purchaseProduct">
+              <option value="">اختر المنتج</option>
+            </select>
+
+            <label>الكمية</label>
+            <input
+              id="purchaseQty"
+              type="number"
+              min="0.001"
+              step="any"
+              placeholder="الكمية"
+            />
+
+            <label>سعر الشراء للوحدة</label>
+            <input
+              id="purchasePrice"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="سعر الشراء"
+            />
+
+            <button class="primary-btn" id="addPurchaseItem">
+              إضافة للفاتورة
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الكمية</th>
+                  <th>سعر الوحدة</th>
+                  <th>الإجمالي</th>
+                  <th>حذف</th>
+                </tr>
+              </thead>
+              <tbody id="purchaseItems"></tbody>
+            </table>
+          </div>
+
+          <div class="purchase-summary">
+            <h3>إجمالي الفاتورة: <span id="purchaseTotal">0.00</span></h3>
+
+            <label>المبلغ المدفوع</label>
+            <input
+              id="purchasePaid"
+              type="number"
+              min="0"
+              step="any"
+              value="0"
+            />
+
+            <h3>المتبقي: <span id="purchaseRemaining">0.00</span></h3>
+          </div>
+
+          <button class="primary-btn" id="savePurchase">
+            حفظ فاتورة الشراء
+          </button>
+        </div>
+      </section>
+
+      <!-- السداد -->
+      <section class="page-section" id="payments">
+        <h2>💰 تسجيل دفعة لمورد</h2>
+
+        <div class="card">
+          <label>اختر المورد</label>
+          <select id="paymentSupplier">
+            <option value="">اختر المورد</option>
+          </select>
+
+          <div class="balance-info">
+            المستحق الحالي:
+            <strong id="supplierBalance">0.00</strong>
+          </div>
+
+          <label>مبلغ السداد</label>
+          <input
+            id="paymentAmount"
+            type="number"
+            min="0.01"
+            step="any"
+            placeholder="المبلغ"
+          />
+
+          <label>طريقة الدفع</label>
+          <select id="paymentMethod">
+            <option value="نقدي">نقدي</option>
+            <option value="تحويل بنكي">تحويل بنكي</option>
+            <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+          </select>
+
+          <label>ملاحظات</label>
+          <input id="paymentNote" type="text" placeholder="ملاحظات" />
+
+          <button class="primary-btn" id="savePayment">تسجيل السداد</button>
+        </div>
+      </section>
+
+      <!-- كشف الحساب -->
+      <section class="page-section" id="accounts">
+        <h2>📒 كشف حساب المورد</h2>
+
+        <div class="card">
+          <label>اختر المورد</label>
+          <select id="accountSupplier">
+            <option value="">اختر المورد</option>
+          </select>
+
+          <div class="account-summary">
+            <div>المشتريات: <strong id="accountPurchases">0.00</strong></div>
+            <div>المدفوع: <strong id="accountPaid">0.00</strong></div>
+            <div>المتبقي: <strong id="accountBalance">0.00</strong></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>نوع العملية</th>
+                  <th>التفاصيل</th>
+                  <th>مدين</th>
+                  <th>دائن</th>
+                </tr>
+              </thead>
+              <tbody id="accountTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div id="message"></div>
+    </main>
+
+    <script src="suppliers.js"></script>
+  </body>
+</html>

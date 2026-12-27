@@ -1,0 +1,348 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f5f9;
+  color: #263247;
+}
+
+.sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 245px;
+  height: 100vh;
+  padding: 25px 15px;
+  background: #172338;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.nav-btn {
+  padding: 15px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  text-align: right;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #2c405e;
+  color: white;
+}
+
+.back-btn {
+  margin-top: auto;
+  padding: 14px;
+  text-align: center;
+  background: #0d9488;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.content {
+  margin-right: 245px;
+  padding: 30px;
+  max-width: 1500px;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #7b8798;
+}
+
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.04);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stat-card span {
+  color: #778397;
+  font-size: 14px;
+}
+
+.stat-card strong {
+  font-size: 27px;
+  color: #0d9488;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.03);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0d9488;
+}
+
+button {
+  font-family: inherit;
+}
+
+.primary-btn,
+.cancel-btn {
+  padding: 12px 19px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  cursor: pointer;
+  margin: 5px 2px;
+}
+
+.primary-btn {
+  background: #0d9488;
+}
+
+.primary-btn:hover {
+  background: #087c73;
+}
+
+.cancel-btn {
+  background: #64748b;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 13px;
+  text-align: center;
+  border-bottom: 1px solid #edf0f4;
+}
+
+th {
+  background: #eef2f7;
+  color: #344256;
+}
+
+.action-btn {
+  border: none;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  margin: 2px;
+}
+
+.edit-btn {
+  background: #2563eb;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.account-btn {
+  background: #0d9488;
+}
+
+.balance-info {
+  background: #f0fdfa;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 15px 0;
+  color: #115e59;
+}
+
+.balance-info strong {
+  font-size: 21px;
+  margin-right: 8px;
+}
+
+.account-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: #f3f6fa;
+  padding: 17px;
+  border-radius: 9px;
+  margin: 20px 0;
+}
+
+.account-summary div {
+  text-align: center;
+  line-height: 2;
+}
+
+.account-summary strong {
+  display: block;
+  font-size: 19px;
+  color: #0d9488;
+}
+
+.product-entry {
+  padding: 20px;
+  background: #f6f8fb;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.purchase-summary {
+  background: #f6f8fb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.purchase-summary h3 {
+  margin: 8px 0 18px;
+}
+
+#purchaseTotal {
+  color: #0d9488;
+}
+
+#purchaseRemaining {
+  color: #dc8c25;
+}
+
+#supplierFormCard[hidden] {
+  display: none;
+}
+
+#message {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #166534;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  z-index: 100;
+  max-width: calc(100% - 40px);
+}
+
+#message.error {
+  background: #b91c1c;
+}
+
+@media(max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 750px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 10px;
+  }
+
+  .back-btn {
+    margin-top: 10px;
+  }
+
+  .content {
+    margin-right: 0;
+    padding: 18px;
+  }
+
+  .account-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media(max-width: 400px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

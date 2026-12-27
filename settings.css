@@ -1,0 +1,222 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f5f9;
+  color: #263247;
+}
+
+.sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: #172338;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.nav-btn {
+  padding: 15px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  text-align: right;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #2c405e;
+  color: white;
+}
+
+.back-btn {
+  margin-top: auto;
+  padding: 14px;
+  text-align: center;
+  background: #0d9488;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.content {
+  margin-right: 250px;
+  padding: 35px;
+  max-width: 1250px;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+}
+
+header p {
+  color: #7b8798;
+}
+
+.settings-section {
+  display: none;
+}
+
+.settings-section.active {
+  display: block;
+}
+
+.settings-section h2 {
+  margin-bottom: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.04);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2ea;
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  border-color: #0d9488;
+}
+
+button {
+  font-family: inherit;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  margin-top: 20px;
+  cursor: pointer;
+  color: white;
+  background: #0d9488;
+  font-size: 14px;
+}
+
+.save-btn:hover {
+  background: #087c73;
+}
+
+.cancel-btn {
+  background: #64748b;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 13px;
+  border-bottom: 1px solid #edf0f4;
+  text-align: center;
+}
+
+th {
+  background: #f4f7fa;
+}
+
+.action-btn {
+  border: none;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  margin: 2px;
+}
+
+.edit-btn {
+  background: #2563eb;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+#message {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  background: #166534;
+  color: white;
+  display: none;
+  z-index: 10;
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 10px;
+  }
+
+  .back-btn {
+    margin-top: 10px;
+  }
+
+  .content {
+    margin-right: 0;
+    padding: 18px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}

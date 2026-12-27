@@ -1,0 +1,202 @@
+
+/* =========================
+   إعدادات عامة
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #edf2f7;
+}
+
+/* =========================
+   شريط التنقل Navbar
+========================= */
+.navbar {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+    background: #101d32;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.nav-logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    background: #168b65;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: #106e50;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   صندوق تسجيل الدخول
+========================= */
+.login-container {
+    width: 400px;
+    max-width: 92%;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* رأس تسجيل الدخول */
+.login-header {
+    padding: 30px 15px;
+    background: #101d32;
+    color: white;
+    text-align: center;
+}
+
+.logo {
+    margin-bottom: 10px;
+    font-size: 40px;
+}
+
+.login-header h1 {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.login-header p {
+    color: #bdc9d8;
+    font-size: 13px;
+}
+
+/* =========================
+   نموذج تسجيل الدخول
+========================= */
+.login-form {
+    padding: 30px;
+}
+
+.login-form h2 {
+    margin-bottom: 10px;
+    color: #172b45;
+    text-align: center;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* العناوين والحقول */
+label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #26384d;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #168b65;
+}
+
+/* =========================
+   الأزرار
+========================= */
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #168b65;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #106e50;
+}
+
+/* =========================
+   الرسائل
+========================= */
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================
+   Footer
+========================= */
+footer {
+    padding: 15px;
+    background: #f8fafc;
+    color: #888;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================
+   تصميم الموبايل
+========================= */
+@media (max-width: 450px) {
+    .navbar {
+        padding: 12px;
+    }
+
+    .nav-logo {
+        font-size: 16px;
+    }
+
+    .home-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .login-container {
+        width: 92%;
+    }
+
+    .login-form {
+        padding: 22px;
+    }
+}
