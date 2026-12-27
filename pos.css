@@ -308,3 +308,12 @@ td {
     font-weight: normal;
   }
 }
+
+
+.search-area{margin:14px 0;position:relative}
+.search-area input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+#productResults{display:grid;gap:6px;margin-top:6px}
+.search-result{width:100%;text-align:right;background:#f1f5f9;color:#1e293b;padding:10px;border:1px solid #dbe3ec;border-radius:6px;cursor:pointer}
+.search-result:hover{background:#dff4eb}
+#receiptArea{display:none}
+@media print{body *{visibility:hidden}#receiptArea,#receiptArea *{visibility:visible}#receiptArea{display:block;position:absolute;inset:0;width:78mm;margin:auto;color:#000;background:#fff;font:12px Tahoma,Arial}#receiptArea table{width:100%;border-collapse:collapse}#receiptArea th,#receiptArea td{padding:4px 2px;text-align:center}.rec-center{text-align:center}.rec-line{border-top:1px dashed #000;margin:8px 0}.rec-total{display:flex;justify-content:space-between;margin:5px 0}.rec-sub{font-size:11px}}
